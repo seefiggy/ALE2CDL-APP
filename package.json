@@ -1,0 +1,39 @@
+{
+  "name": "ale2cdl",
+  "version": "1.1.0",
+  "description": "Drag & Drop ALE to CDL Converter",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.postproduction.ale2cdl",
+    "productName": "ALE2CDL",
+    "directories": {
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "artwork/ALE2CDL.icns"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "artwork/ALE2CDL.ico"
+    },
+    "copyright": "Copyright \u00a9 2026 OLS"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "author": "OLS"
+}

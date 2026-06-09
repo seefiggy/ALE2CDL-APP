@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ALE2CDL</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{
+  --font:'Inter',system-ui,sans-serif;
+  --xs:.90rem;
+  --sm:1.05rem;
+  --base:1.20rem;
+  --sp1:.35rem;
+  --sp2:.70rem;
+  --sp3:1.00rem;
+  --sp4:1.30rem;
+  --sp5:1.60rem;
+  --sp8:2.50rem;
+  --r-sm:.45rem;
+  --r-md:.65rem;
+  --ease:180ms cubic-bezier(.16,1,.3,1)
+}
+[data-theme="dark"]{
+  --bg:#050607;
+  --surface:#0B0D0E;
+  --surface-2:#111416;
+  --surface-3:#182023;
+  --border:#222b2f;
+  --divider:#161c1f;
+
+  --text:#F5FFF9;
+  --text-muted:#A5DCC0;
+  --text-soft:#74C69D;
+
+  --primary:#52B788;
+  --primary-hover:#74C69D;
+  --primary-surface:#182023;
+
+  --success:#52B788;
+  --success-surface:#07110c;
+
+  --error:#f3a8a4;
+  --error-surface:#3a2726;
+
+  --warning:#e1c892;
+  --warning-surface:#3a3124;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.45);
+  --shadow-md:0 12px 32px rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#FFFFFF;
+  --surface:#FFFFFF;
+  --surface-2:#95D5B2;
+  --surface-3:#74C69D;
+  --border:#95D5B2;
+  --divider:#E0EFE6;
+
+  --text:#04100C;
+  --text-muted:#1B4332;
+  --text-soft:#2D6A4F;
+
+  --primary:#2D6A4F;
+  --primary-hover:#1B4332;
+  --primary-surface:#95D5B2;
+
+  --success:#40916C;
+  --success-surface:#95D5B2;
+
+  --error:#88524f;
+  --error-surface:#eddcdb;
+
+  --warning:#85673b;
+  --warning-surface:#efe5d3;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 12px 30px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-font-smoothing:antialiased}body{font-family:var(--font);font-size:var(--sm);color:var(--text);background:var(--bg);height:100vh;overflow:auto;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}button{cursor:pointer;border:none;background:none;color:var(--text);font:inherit;transition:background var(--ease),border-color var(--ease),color var(--ease),transform var(--ease)}.titlebar{display:flex;align-items:center;justify-content:space-between;padding:var(--sp3) var(--sp5);padding-left:80px;min-height:48px;background:var(--surface);border-bottom:1px solid var(--border);-webkit-app-region:drag;flex-shrink:0}.logo{display:flex;align-items:center;gap:var(--sp2);font-size:var(--sm);font-weight:600}.tbar-right{display:flex;align-items:center;gap:var(--sp2);-webkit-app-region:no-drag}.btn{display:inline-flex;align-items:center;gap:var(--sp2);padding:.6rem .9rem;border-radius:var(--r-md);font-size:var(--sm);font-weight:500;white-space:nowrap}.btn-primary{background:var(--primary);color:#161514}.btn-primary:hover{background:var(--primary-hover)}.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-muted)}.btn-ghost:hover{background:var(--surface-2);color:var(--text)}.btn-icon{padding:.55rem;border-radius:var(--r-sm);color:var(--text-soft)}.btn-icon:hover{background:var(--surface-2);color:var(--text)}.body{flex:1;display:flex;flex-direction:column;gap:var(--sp4);padding:var(--sp5);overflow:auto}.compact .results,.compact .session-meta,.compact .report-panel{display:none!important}.compact .drop-zone{min-height:220px}.drop-zone{border:1px dashed var(--border);border-radius:18px;background:linear-gradient(180deg,var(--surface) 0%,var(--surface-2) 100%);min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp3);text-align:center;padding:var(--sp8);cursor:pointer;box-shadow:var(--shadow-sm);transition:border-color var(--ease),transform var(--ease),background var(--ease)}.drop-zone:hover,.drop-zone.over{border-color:var(--primary);background:linear-gradient(180deg,var(--surface-2) 0%,var(--primary-surface) 100%);transform:translateY(-1px)}.drop-title{font-size:1.05rem;font-weight:600}.drop-sub{max-width:34ch;line-height:1.6;font-size:var(--sm);color:var(--text-muted)}.session-meta,.stats{color:var(--text-muted);font-size:var(--xs)}.layout-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.9fr);gap:var(--sp4)}.results,.report-panel{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp3)}.card,.report-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}.card-head,.report-head{display:flex;align-items:center;gap:var(--sp3);padding:.9rem 1rem;background:var(--surface-2);border-bottom:1px solid var(--divider)}.card-name,.report-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-weight:600}.tag{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .45rem;border-radius:999px}.tag-ale{background:var(--primary-surface);color:var(--text)}.tag-edl{background:var(--warning-surface);color:var(--warning)}.badge{display:inline-flex;align-items:center;padding:.22rem .55rem;border-radius:999px;font-size:.78rem;font-weight:600}.badge-ok{background:var(--success-surface);color:var(--success)}.badge-err{background:var(--error-surface);color:var(--error)}.badge-default{background:var(--warning-surface);color:var(--warning)}.card-body{display:flex;flex-wrap:wrap;gap:.45rem;padding:.95rem 1rem 1rem}.chip{padding:.28rem .5rem;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);font-size:var(--xs);font-family:'SF Mono','Consolas','Courier New',monospace;white-space:nowrap}.err-msg,.empty{padding:1rem;color:var(--text-soft)}.report-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp3);align-items:center;padding:.75rem 1rem;border-top:1px solid var(--divider)}.report-shot{min-width:0;display:flex;flex-direction:column;gap:.18rem}.report-shot b{color:var(--text);font-size:var(--sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.report-shot span{color:var(--text-muted);font-size:var(--xs)}.action-bar{display:flex;align-items:center;gap:var(--sp3);padding-top:var(--sp4);border-top:1px solid var(--divider);position:sticky;top:0;background:var(--surface);z-index:10}.action-bar .stats{flex:1}.overlay{position:fixed;inset:0;background:rgba(20,18,17,.52);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:999}.overlay.hidden{display:none}.spinner{width:34px;height:34px;border:3px solid var(--surface-3);border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.8rem 1rem;border-radius:12px;box-shadow:var(--shadow-md);font-size:var(--sm);z-index:1000}@media (max-width:860px){.layout-grid{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+.default-flag{display:inline-block;font-size:.75rem;color:#ffb400;margin-right:.3rem;}
+.about-overlay{position:fixed;inset:0;background:rgba(10,10,10,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:1000}.about-overlay.hidden{display:none!important}.about-card{background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:2.4rem 2.8rem;max-width:360px;width:90%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem;box-shadow:0 24px 60px rgba(0,0,0,.5)}.about-icon{width:88px;height:88px;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.3)}.about-title{font-size:1.55rem;font-weight:700;color:var(--text)}.about-version{font-size:var(--sm);color:var(--text-muted)}.about-owner{font-size:1.1rem;font-weight:600;color:var(--primary)}.about-desc{font-size:var(--sm);color:var(--text-muted);line-height:1.6;max-width:28ch}.about-copy{font-size:var(--xs);color:var(--text-soft)}.about-close{margin-top:.4rem;padding:.65rem 2rem}
+</style></head><body class="compact"><header class="titlebar"><div class="logo">ALE2CDL</div><div class="tbar-right"><button class="btn-icon" id="themeBtn" aria-label="Toggle theme">◐</button><button class="btn-icon" id="aboutBtn" aria-label="About" title="About ALE2CDL">ℹ</button><button class="btn btn-ghost" id="clearBtn" style="display:none">New Session</button><button class="btn btn-ghost" id="openBtn">Open…</button></div></header><div class="overlay hidden" id="overlay"><div class="spinner"></div></div><main class="body"><section class="hero-panel"><div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drop ALE or EDL files here"><div class="drop-title">Drop ALE or EDL files here</div><div class="drop-sub">ALE creates one CDL per row. EDL creates one CDL per event. The report shows embedded versus default values.</div></div><div class="session-meta" id="sessionMeta"><span>ALE outputs one CDL per row.</span> <span>EDL outputs one CDL per event.</span></div><div class="action-bar" id="actionBar"><div class="stats" id="stats"></div><button class="btn btn-ghost" id="alongsideBtn">Save Next to File</button><button class="btn btn-primary" id="saveBtn">Save CDLs…</button></div><div class="summary" id="summary"><div id="summaryMain"></div><div id="summaryDefaults"></div></div></section></main><script>
+const api=window.ale2cdl; let srcPaths=[], srcResults=[]; const body=document.body, resultsEl=document.getElementById('results'), emptyMsg=document.getElementById('emptyMsg'), actionBar=document.getElementById('actionBar'), statsEl=document.getElementById('stats'), clearBtn=document.getElementById('clearBtn'), overlay=document.getElementById('overlay'), themeBtn=document.getElementById('themeBtn'), dropZone=document.getElementById('dropZone'), reportList=document.getElementById('reportList'), reportSummary=document.getElementById('reportSummary'); let theme='dark'; themeBtn.addEventListener('click',()=>{ theme=theme==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',theme); });
+function setCompactMode(isCompact){ body.classList.toggle('compact',isCompact); clearBtn.style.display=isCompact?'none':''; if(isCompact&&api.setCompactWindow) api.setCompactWindow(); }
+function totalCDLs(){ return srcResults.reduce((sum,r)=>sum+(r.results?r.results.length:0),0); }
+function updateBar(){ const total=totalCDLs(); const validFiles=srcResults.filter(r=>r.results&&r.results.length).length; const defaultRows=srcResults.reduce((sum,r)=>sum+(r.defaultsUsed||0),0); if(total>0){ actionBar.style.display='flex'; statsEl.innerHTML=`<b>${total}</b> CDL${total===1?'':'s'} ready from ${validFiles} file${validFiles===1?'':'s'} · <b>${defaultRows}</b> default row${defaultRows===1?'':'s'}`; } else actionBar.style.display='none'; }
+function renderReport(){ const reportItems=srcResults.flatMap(file=>(file.report||[]).map(item=>({file:file.file,...item}))); if(!reportItems.length){ reportList.innerHTML='<div class="empty">No report yet.</div>'; reportSummary.textContent='No data'; return; } const embedded=reportItems.filter(r=>r.source==='embedded').length; const defaults=reportItems.length-embedded; reportSummary.textContent=`${embedded} embedded · ${defaults} default`; reportList.innerHTML=reportItems.map(item=>`<div class="report-row"><div class="report-shot"><b>${escapeHtml(item.shotId)}</b><span>${escapeHtml(item.file)} · Row ${item.rowNumber}</span></div><span class="badge ${item.source==='embedded'?'badge-ok':'badge-default'}">${escapeHtml(item.source)}</span></div>`).join(''); }
+function render(){
+  const summaryMain = document.getElementById('summaryMain');
+  const summaryDefaults = document.getElementById('summaryDefaults');
+  if (!summaryMain) return;
+
+  const totalCDLs = srcResults.reduce((sum, r)=> sum + (r.results ? r.results.length : 0), 0);
+  const reportItems = srcResults.flatMap(r => (r.report || []).map(item => ({ file: r.file, ...item })));
+  const defaultItems = reportItems.filter(r => r.source !== 'embedded');
+
+  summaryMain.innerHTML = `
+    <p><b>${totalCDLs}</b> CDL${totalCDLs === 1 ? '' : 's'} generated from
+       <b>${srcResults.length}</b> file${srcResults.length === 1 ? '' : 's'}.</p>
+    <p><b>${defaultItems.length}</b> clip${defaultItems.length === 1 ? '' : 's'}
+       used default CDL values.</p>
+  `;
+
+  if (!defaultItems.length) {
+    summaryDefaults.innerHTML = '<p>No default CDL rows.</p>';
+  } else {
+    summaryDefaults.innerHTML = defaultItems.map(item => `
+  <div class="summary-row">
+    <span class="default-flag">⚠️ Default</span>
+    <span>${escapeHtml(item.shotId)}</span>
+    <span>${escapeHtml(item.file)} · Row ${item.rowNumber}</span>
+  </div>
+`).join('');
+  }
+}
+async function run(paths){ overlay.classList.remove('hidden'); try{ const res=await api.processFiles(paths); paths.forEach((p,i)=>{ srcPaths.push(p); srcResults.push(res[i]); }); render(); updateBar(); if(srcResults.length) setCompactMode(false); } finally { overlay.classList.add('hidden'); } }
+function escapeHtml(value){ return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+let dragCounter=0; ['dragenter','dragover','dragleave','drop'].forEach(evt=>document.addEventListener(evt,e=>e.preventDefault())); document.addEventListener('dragenter',()=>{ dragCounter++; dropZone.classList.add('over'); }); document.addEventListener('dragleave',()=>{ dragCounter--; if(dragCounter<=0){ dragCounter=0; dropZone.classList.remove('over'); } }); document.addEventListener('drop',async e=>{ dragCounter=0; dropZone.classList.remove('over'); const files=Array.from(e.dataTransfer.files).map(f=>f.path).filter(Boolean); if(files.length) await run(files); });
+dropZone.addEventListener('click',async()=>{ const files=await api.openFileDialog(); if(files.length) await run(files); }); dropZone.addEventListener('keydown',async e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); dropZone.click(); } }); document.getElementById('openBtn').addEventListener('click',async()=>{ const files=await api.openFileDialog(); if(files.length) await run(files); });
+document.getElementById('saveBtn').addEventListener('click',async()=>{ const valid=srcResults.filter(r=>r.results&&r.results.length); if(!valid.length) return; const res=await api.saveCDLs(valid); if(!res.cancelled) toast(`Saved ${res.saved} CDL${res.saved===1?'':'s'} → ${res.outputDir}`); });
+document.getElementById('alongsideBtn').addEventListener('click',async()=>{ const idx=srcResults.map((r,i)=>(r.results&&r.results.length?i:-1)).filter(i=>i>=0); if(!idx.length) return; const res=await api.saveCDLsAlongside(idx.map(i=>srcPaths[i]), idx.map(i=>srcResults[i])); toast(`Saved ${res.saved} CDL${res.saved===1?'':'s'} next to source files`); });
+clearBtn.addEventListener('click',async()=>{ srcPaths=[]; srcResults=[]; render(); updateBar(); setCompactMode(true); }); function toast(message){ const t=document.createElement('div'); t.className='toast'; t.textContent=message; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
+</script>
+<div class="about-overlay hidden" id="aboutOverlay" role="dialog" aria-modal="true" aria-label="About ALE2CDL">
+  <div class="about-card">
+    <img src="../artwork/Icon1024.png" class="about-icon" alt="ALE2CDL icon" />
+    <h1 class="about-title">ALE2CDL</h1>
+    <p class="about-version">Version 1.1.0</p>
+    <p class="about-owner">OLS</p>
+    <p class="about-desc">Drag &amp; drop ALE and EDL files to generate per-clip CDL files.<br>Automatically separates Graded and Default CDLs into subfolders.</p>
+    <p class="about-copy">© 2026 OLS. All rights reserved.</p>
+    <button class="btn btn-primary about-close" id="aboutClose">Close</button>
+  </div>
+</div>
+</body></html>
